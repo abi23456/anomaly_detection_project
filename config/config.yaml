@@ -1,0 +1,42 @@
+# Data configuration
+data:
+  sampling_rate: "5min"
+  test_size: 0.2
+  random_seed: 42
+
+# Feature engineering parameters
+features:
+  rolling_windows: [5, 10, 20]
+  rolling_functions: ["mean", "std", "min", "max"]
+  lag_periods: [1, 3, 5]
+  seasonal_period: 288  # For 5-minute data, 288 points per day
+
+# Model parameters
+models:
+  isolation_forest:
+    contamination: 0.1
+    random_state: 42
+    n_estimators: 100
+    max_samples: "auto"
+    
+  autoencoder:
+    encoding_dim: 10
+    hidden_layers: [20, 10]
+    activation: "relu"
+    learning_rate: 0.001
+    epochs: 50
+    batch_size: 32
+    validation_split: 0.1
+    threshold_percentile: 95
+
+# Visualization settings
+visualization:
+  figure_size: [12, 6]
+  style: "seaborn"
+  dpi: 100
+  
+# Logging configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/anomaly_detection.log"
